@@ -1,0 +1,201 @@
+Entity1,Entity2,Expect
+Diclofenamide,breast cancer,Blocked
+Aprepitant,melanoma,Blocked
+Primidone,breast cancer,Blocked
+Fulvestrant,breast cancer,Verified
+Latanoprost,glaucoma,Verified
+Estrone,melanoma,Blocked
+Estradiol valerate/Dienogest,glaucoma,Blocked
+Exemestane,breast cancer,Verified
+Carboplatin,glaucoma,Blocked
+Carbachol,breast cancer,Blocked
+Docetaxel,epilepsy syndrome,Blocked
+Latanoprost,breast cancer,Blocked
+Aprepitant,breast cancer,Verified
+Betaxolol,glaucoma,Verified
+Bleomycin,melanoma,Verified
+Epinephrine,breast cancer,Blocked
+Pilocarpine,epilepsy syndrome,Blocked
+Epirubicin,breast cancer,Verified
+Levetiracetam,epilepsy syndrome,Verified
+Mannitol,glaucoma,Verified
+Epinephrine,glaucoma,Verified
+Zonisamide,epilepsy syndrome,Verified
+Phenytoin,epilepsy syndrome,Verified
+Zonisamide,glaucoma,Blocked
+Propofol,breast cancer,Blocked
+Carmustine,melanoma,Verified
+Betaxolol,breast cancer,Blocked
+Clonidine,glaucoma,Verified
+Ethinyl Estradiol,epilepsy syndrome,Blocked
+Melphalan,breast cancer,Verified
+Mitoxantrone,epilepsy syndrome,Blocked
+Brinzolamide,glaucoma,Verified
+Methazolamide,breast cancer,Blocked
+Carboplatin,epilepsy syndrome,Blocked
+Clonazepam,epilepsy syndrome,Verified
+Estradiol,glaucoma,Blocked
+Exemestane,melanoma,Blocked
+Fluoxymesterone,breast cancer,Verified
+Irinotecan,breast cancer,Verified
+Dipivefrin,glaucoma,Verified
+Testosterone,epilepsy syndrome,Blocked
+Testosterone Propionate,breast cancer,Verified
+Capecitabine,epilepsy syndrome,Blocked
+Dactinomycin,melanoma,Verified
+Fluorouracil,breast cancer,Verified
+Betamethasone,breast cancer,Verified
+Felbamate,melanoma,Blocked
+Mitoxantrone,glaucoma,Blocked
+Diazepam,epilepsy syndrome,Verified
+Docetaxel,glaucoma,Blocked
+Carbamazepine,breast cancer,Blocked
+Primidone,epilepsy syndrome,Verified
+Midazolam,glaucoma,Blocked
+Clonidine,breast cancer,Blocked
+Valproic Acid,breast cancer,Blocked
+Carmustine,glaucoma,Blocked
+Rufinamide,epilepsy syndrome,Verified
+Prochlorperazine,breast cancer,Verified
+Docetaxel,breast cancer,Verified
+Vigabatrin,melanoma,Blocked
+Timolol,breast cancer,Blocked
+Dipivefrin,epilepsy syndrome,Blocked
+Ethinyl Estradiol,breast cancer,Verified
+Letrozole,breast cancer,Verified
+Carboplatin,breast cancer,Verified
+Methotrexate,breast cancer,Verified
+Acetazolamide,epilepsy syndrome,Verified
+Vinblastine,glaucoma,Blocked
+Valproic Acid,breast cancer,Blocked
+Vemurafenib,melanoma,Verified
+Brimonidine,glaucoma,Verified
+Estradiol,breast cancer,Verified
+Methazolamide,glaucoma,Verified
+Clonazepam,glaucoma,Blocked
+Lacosamide,epilepsy syndrome,Verified
+Midazolam,epilepsy syndrome,Verified
+Anastrozole,breast cancer,Verified
+Propofol,epilepsy syndrome,Verified
+Carbamazepine,epilepsy syndrome,Verified
+Phenobarbital,epilepsy syndrome,Verified
+Dacarbazine,glaucoma,Blocked
+Raloxifene,epilepsy syndrome,Blocked
+Doxorubicin,epilepsy syndrome,Blocked
+Mannitol,melanoma,Blocked
+Diclofenamide,breast cancer,Blocked
+Physostigmine,glaucoma,Verified
+Lapatinib,breast cancer,Verified
+Goserelin,epilepsy syndrome,Blocked
+Doxorubicin,breast cancer,Verified
+Carmustine,glaucoma,Blocked
+Midazolam,glaucoma,Blocked
+Vigabatrin,epilepsy syndrome,Verified
+Dipivefrin,epilepsy syndrome,Blocked
+Docetaxel,glaucoma,Blocked
+Echothiophate,breast cancer,Blocked
+Gabapentin,epilepsy syndrome,Verified
+Idarubicin,breast cancer,Verified
+Thiotepa,breast cancer,Verified
+Letrozole,glaucoma,Blocked
+Paclitaxel,glaucoma,Blocked
+Estradiol valerate/Dienogest,breast cancer,Verified
+Methyltestosterone,breast cancer,Verified
+Nicotine,breast cancer,Blocked
+Oxcarbazepine,epilepsy syndrome,Verified
+Varenicline,epilepsy syndrome,Blocked
+Docetaxel,melanoma,Verified
+Eribulin,epilepsy syndrome,Blocked
+Travoprost,glaucoma,Verified
+Bimatoprost,breast cancer,Blocked
+Topiramate,breast cancer,Blocked
+Echothiophate,glaucoma,Verified
+Methazolamide,breast cancer,Blocked
+Epinephrine,breast cancer,Blocked
+Dorzolamide,glaucoma,Verified
+Dacarbazine,melanoma,Verified
+Estradiol,glaucoma,Blocked
+Estrone,breast cancer,Verified
+Pilocarpine,glaucoma,Verified
+Carbachol,glaucoma,Verified
+Chlorambucil,breast cancer,Verified
+Carteolol,glaucoma,Verified
+Valproic Acid,epilepsy syndrome,Verified
+Trimethadione,epilepsy syndrome,Verified
+Clobazam,epilepsy syndrome,Verified
+Carmustine,breast cancer,Blocked
+Vemurafenib,glaucoma,Blocked
+Metipranolol,glaucoma,Verified
+Bleomycin,breast cancer,Blocked
+Medroxyprogesterone Acetate,breast cancer,Verified
+Eribulin,breast cancer,Verified
+Carboplatin,nicotine dependence,Blocked
+Testosterone Propionate,epilepsy syndrome,Blocked
+Bimatoprost,breast cancer,Blocked
+Diazepam,breast cancer,Blocked
+Phenobarbital,breast cancer,Blocked
+Clonazepam,melanoma,Blocked
+Bimatoprost,glaucoma,Verified
+Tamoxifen,breast cancer,Verified
+Midazolam,melanoma,Blocked
+Fosphenytoin,epilepsy syndrome,Verified
+Goserelin,epilepsy syndrome,Blocked
+Docetaxel,glaucoma,Blocked
+Nicotine,nicotine dependence,Verified
+Dexamethasone,epilepsy syndrome,Blocked
+Doxorubicin,glaucoma,Blocked
+Docetaxel,epilepsy syndrome,Blocked
+Temozolomide,glaucoma,Blocked
+Apraclonidine,glaucoma,Verified
+Temozolomide,epilepsy syndrome,Blocked
+Toremifene,glaucoma,Blocked
+Capecitabine,breast cancer,Verified
+Acetazolamide,breast cancer,Blocked
+Raloxifene,breast cancer,Verified
+Levobunolol,glaucoma,Verified
+Nicotine,epilepsy syndrome,Blocked
+Carbachol,epilepsy syndrome,Blocked
+Nicotine,epilepsy syndrome,Blocked
+Dactinomycin,glaucoma,Blocked
+Mitoxantrone,breast cancer,Verified
+Pregabalin,epilepsy syndrome,Verified
+Propofol,breast cancer,Blocked
+Megestrol acetate,breast cancer,Verified
+Timolol,glaucoma,Verified
+Vemurafenib,epilepsy syndrome,Blocked
+Betamethasone,epilepsy syndrome,Blocked
+Metipranolol,breast cancer,Blocked
+Travoprost,epilepsy syndrome,Blocked
+Estradiol,glaucoma,Blocked
+Lamotrigine,epilepsy syndrome,Verified
+Conjugated Estrogens,melanoma,Blocked
+Diazepam,glaucoma,Blocked
+Vinorelbine,breast cancer,Verified
+Goserelin,breast cancer,Verified
+Paclitaxel,breast cancer,Verified
+Vinblastine,breast cancer,Verified
+Conjugated Estrogens,breast cancer,Verified
+Carmustine,epilepsy syndrome,Blocked
+Ixabepilone,breast cancer,Verified
+Testosterone,breast cancer,Verified
+Aprepitant,epilepsy syndrome,Blocked
+Clobazam,breast cancer,Blocked
+Varenicline,nicotine dependence,Verified
+Oxcarbazepine,breast cancer,Blocked
+Goserelin,glaucoma,Blocked
+Felbamate,epilepsy syndrome,Verified
+Acetazolamide,breast cancer,Blocked
+Toremifene,breast cancer,Verified
+Diclofenamide,glaucoma,Verified
+Gemcitabine,breast cancer,Verified
+Diclofenamide,breast cancer,Blocked
+Temozolomide,melanoma,Verified
+Brinzolamide,melanoma,Blocked
+Fluorouracil,melanoma,Blocked
+Dexamethasone,breast cancer,Verified
+Medroxyprogesterone Acetate,glaucoma,Blocked
+Amobarbital,epilepsy syndrome,Verified
+Topiramate,epilepsy syndrome,Verified
+Acetazolamide,glaucoma,Verified
+Varenicline,glaucoma,Blocked
+Eribulin,glaucoma,Blocked

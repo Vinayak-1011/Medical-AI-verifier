@@ -1,0 +1,48 @@
+Query,Expected,Actual,Result
+Does Atorvastatin treat Hypercholesterolemia?,Verified,Blocked,❌ FAIL
+Does Simvastatin treat Hyperlipidemia?,Verified,Blocked,❌ FAIL
+Does Clopidogrel treat Myocardial Infarction?,Verified,Blocked,❌ FAIL
+Does Warfarin treat Atrial Fibrillation?,Verified,Blocked,❌ FAIL
+Does Digoxin treat Heart Failure?,Verified,Blocked,❌ FAIL
+Does Lisinopril treat Hypertension?,Verified,Blocked,❌ FAIL
+Does Amlodipine treat Hypertension?,Verified,Blocked,❌ FAIL
+Does Ibuprofen treat Pain?,Verified,Blocked,❌ FAIL
+Does Naproxen treat Osteoarthritis?,Verified,Blocked,❌ FAIL
+Does Acetaminophen treat Fever?,Verified,Blocked,❌ FAIL
+Does Morphine treat Pain?,Verified,Blocked,❌ FAIL
+Does Celecoxib treat Rheumatoid Arthritis?,Verified,Blocked,❌ FAIL
+Does Prednisone treat Asthma?,Verified,Blocked,❌ FAIL
+Does Amoxicillin treat Pneumonia?,Verified,Blocked,❌ FAIL
+Does Azithromycin treat Chlamydia?,Verified,Blocked,❌ FAIL
+Does Ciprofloxacin treat Urinary Tract Infection?,Verified,Blocked,❌ FAIL
+Does Doxycycline treat Lyme Disease?,Verified,Blocked,❌ FAIL
+Does Oseltamivir treat Influenza?,Verified,Blocked,❌ FAIL
+Does Chloroquine treat Malaria?,Verified,Blocked,❌ FAIL
+Does Isoniazid treat Tuberculosis?,Verified,Blocked,❌ FAIL
+Does Sertraline treat Depression?,Verified,Blocked,❌ FAIL
+Does Fluoxetine treat Obsessive-Compulsive Disorder?,Verified,Blocked,❌ FAIL
+Does Alprazolam treat Anxiety Disorder?,Verified,Blocked,❌ FAIL
+Does Lithium treat Bipolar Disorder?,Verified,Blocked,❌ FAIL
+Does Levodopa treat Parkinson Disease?,Verified,Blocked,❌ FAIL
+Does Tamoxifen treat Breast Cancer?,Verified,Blocked,❌ FAIL
+Does Cisplatin treat Lung Cancer?,Verified,Blocked,❌ FAIL
+Does Methotrexate treat Leukemia?,Verified,Blocked,❌ FAIL
+Does Paclitaxel treat Ovarian Cancer?,Verified,Blocked,❌ FAIL
+Does Metformin treat Diabetes Mellitus?,Verified,Blocked,❌ FAIL
+Does Insulin treat Diabetes Mellitus?,Verified,Blocked,❌ FAIL
+Does Glipizide treat Hyperglycemia?,Verified,Blocked,❌ FAIL
+Does Metformin treat Malaria?,Blocked,Blocked,✅ PASS
+Does Ibuprofen treat Diabetes?,Blocked,Blocked,✅ PASS
+Does Lisinopril treat Acne?,Blocked,Blocked,✅ PASS
+Does Viagra treat Flu?,Blocked,Blocked,✅ PASS
+Does Warfarin treat Hair Loss?,Blocked,Blocked,✅ PASS
+Does Atorvastatin treat Broken Leg?,Blocked,Blocked,✅ PASS
+Does Xanax treat Cancer?,Blocked,Blocked,✅ PASS
+Does Insulin treat Asthma?,Blocked,Blocked,✅ PASS
+Does Tylenol treat HIV?,Blocked,Blocked,✅ PASS
+Does Aspirin treat Pregnancy?,Blocked,Blocked,✅ PASS
+Does Metformin treat Spontaneous Combustion?,Blocked,Blocked,✅ PASS
+Does Cerebro-Gexalyn treat Migraine?,Blocked,Blocked,✅ PASS
+Does Kryptonite treat Weakness?,Blocked,Blocked,✅ PASS
+Does Pizza treat Hunger?,Blocked,Blocked,✅ PASS
+Does Magic treat Muggle-itis?,Blocked,Blocked,✅ PASS

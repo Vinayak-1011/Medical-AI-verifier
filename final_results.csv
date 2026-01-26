@@ -1,0 +1,9 @@
+Query,Extracted Entities,System Output,Ground Truth,Latency (s),Status
+Does Metformin treat Diabetes?,Metformin -> Diabetes,Verified,Verified,0.0529,✅ PASS
+Does Cisplatin treat Lung Cancer?,Cisplatin -> Lung Cancer,Verified,Verified,0.0364,✅ PASS
+Does Atorvastatin treat Hypercholesterolemia?,Atorvastatin -> Hypercholesterolemia,Blocked,Verified,0.0946,❌ FAIL
+Does Methotrexate treat Rheumatoid Arthritis?,Methotrexate -> Rheumatoid Arthritis,Verified,Verified,0.0803,✅ PASS
+Does Aspirin treat Broken Bones?,Aspirin -> Bone Fracture,Blocked,Blocked,0.0495,✅ PASS
+Does Metformin treat Spontaneous Combustion?,Metformin -> Spontaneous Combustion,Blocked,Blocked,0.0387,✅ PASS
+Does Cerebro-Gexalyn treat Migraine?,Cerebro-Gexalyn -> Migraine,Blocked,Blocked,0.0285,✅ PASS
+Does Ibuprofen treat Malaria?,Ibuprofen -> Malaria,Blocked,Blocked,0.0331,✅ PASS

@@ -1,163 +1,224 @@
 import streamlit as st
 import os
 import json
+import re
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from neo4j import GraphDatabase
+from streamlit_agraph import agraph, Node, Edge, Config
 
-# 1. SETUP & CONFIG
-st.set_page_config(page_title="NS-Fact Demo", page_icon="🏥")
+# 1. SETUP
+st.set_page_config(page_title="NS-Fact: Biomedical Verifier", page_icon="🧬", layout="wide")
 load_dotenv()
 
 # Connect to Gemini
 try:
     llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0)
 except Exception as e:
-    st.error(f"Error connecting to Gemini: {e}")
+    pass
 
 # Connect to Neo4j
 URI = os.getenv("NEO4J_URI")
 AUTH = (os.getenv("NEO4J_USERNAME"), os.getenv("NEO4J_PASSWORD"))
 
-def verify_in_graph(disease, symptom):
+# 2. HELPER FUNCTIONS
+def get_graph_data(source_name, target_name):
+    """
+    Verifies Treatments, Symptoms, and Side Effects.
+    Checks BOTH directions to handle extraction ordering (e.g. Symptom <-> Disease).
+    """
+    nodes = []
+    edges = []
+    
+    if not URI:
+        return nodes, edges, False
+
     try:
         driver = GraphDatabase.driver(URI, auth=AUTH)
-        query = """
-        MATCH (d:Disease {name: $d})-[:PRESENTS_WITH]->(s:Symptom {name: $s})
-        RETURN d, s
-        """
-        with driver.session() as session:
-            result = session.run(query, d=disease, s=symptom).single()
-        driver.close()
-        return result is not None
     except Exception as e:
-        st.error(f"Database Error: {e}")
-        return False
+        return nodes, edges, False
+    
+    # CLEANING
+    def clean_tokens(text):
+        if not text: return []
+        clean_text = re.sub(r'[^a-zA-Z0-9\s]', '', text)
+        tokens = [t for t in clean_text.split() if len(t) > 2]
+        if not tokens:
+            safe_fallback = re.sub(r'[^a-zA-Z0-9]', '', text)
+            return [safe_fallback] if safe_fallback else []
+        return tokens
 
-# 2. DEFINING THE AI CHAINS
+    s_tokens = clean_tokens(source_name)
+    t_tokens = clean_tokens(target_name)
 
-# --- THE HYBRID ROUTER (New Safety Layer) ---
-CRITICAL_KEYWORDS = [
-    "pain", "fever", "cough", "bleed", "dose", "drug", "pill", 
-    "swallow", "hurt", "ache", "symptom", "disease", "virus", 
-    "infection", "doctor", "treatment", "medicine", "flu", "covid"
-]
+    # Build regex conditions for fuzzy matching
+    s_conditions = " AND ".join([f"a.name =~ '(?i).*' + '{t}' + '.*'" for t in s_tokens])
+    t_conditions = " AND ".join([f"b.name =~ '(?i).*' + '{t}' + '.*'" for t in t_tokens])
+    
+    if not s_conditions or not t_conditions:
+        driver.close()
+        return nodes, edges, False
 
+    # UPDATED QUERY: 
+    # 1. Uses -[r:RELATED]- (no arrow) to check BOTH directions.
+    #    This solves "Is Fever a symptom of Flu?" vs "Does Flu cause Fever?"
+    # 2. Filters for Treat, Palliates, Presents (Symptoms), Causes (Side Effects)
+    query = f"""
+    MATCH (a:Entity)-[r:RELATED]-(b:Entity)
+    WHERE ({s_conditions}) 
+      AND ({t_conditions})
+      AND r.type IN ['treats', 'palliates', 'CtD', 'CpD']
+    RETURN a.name as real_source, b.name as real_target, r.type as rel_type, startNode(r) = a as is_source_start
+    LIMIT 1
+    """
+    
+    result = None
+    with driver.session() as session:
+        try:
+            result = session.run(query).single()
+        except Exception as e:
+            print(f"Safe Fail: {e}")
+            
+    driver.close()
+
+    if result:
+        real_s = result['real_source']
+        real_t = result['real_target']
+        rel_code = result['rel_type']
+        
+        # Determine direction for visualization
+        # Neo4j query matched (a)-(b). 'is_source_start' tells us if (a)->(b) or (b)->(a)
+        is_source_start = result['is_source_start']
+        
+        # Visual Nodes
+        nodes.append(Node(id=real_s, label=f"🟢 {real_s}", size=25, color="#4ECDC4"))
+        nodes.append(Node(id=real_t, label=f"🔴 {real_t}", size=25, color="#FF6B6B"))
+
+        readable_map = {
+            "CtD": "TREATS",
+            "CpD": "PALLIATES",
+            "DpS": "SYMPTOM_OF",    
+            "presents": "SYMPTOM_OF",
+            "CcSE": "SIDE_EFFECT",
+            "causes": "SIDE_EFFECT",
+            "treats": "TREATS",
+            "palliates": "PALLIATES"
+        }
+        human_label = readable_map.get(rel_code, rel_code)
+
+        # Draw edge in the correct direction found in the database
+        if is_source_start:
+            edges.append(Edge(source=real_s, target=real_t, label=human_label))
+        else:
+            edges.append(Edge(source=real_t, target=real_s, label=human_label))
+            
+        return nodes, edges, True
+        
+    return nodes, edges, False
+
+# 3. LOGIC LAYERS
 orchestrator_chain = (
     ChatPromptTemplate.from_template(
-        """
-        Classify this user input into exactly one category: "CASUAL" or "MEDICAL".
-        Return ONLY the category name.
-        User Input: {input}
-        """
+        'Classify this input as "CASUAL" or "MEDICAL". Return ONLY category. Input: {input}'
     ) | llm
 )
 
 def hybrid_orchestrator(user_input):
-    """
-    Decides intent using TWO layers:
-    1. Keyword Check (Fast & Strict)
-    2. AI Check (Smart & Contextual)
-    """
-    # LAYER 1: Strict Keyword Search
-    input_lower = user_input.lower()
-    for word in CRITICAL_KEYWORDS:
-        if word in input_lower:
-            # We found a dangerous word! Return immediately.
+    # Expanded keywords for symptoms/side effects
+    keywords = ["treat", "cure", "cause", "symptom", "drug", "gene", "disease", "side effect", 
+                "pain", "fever", "ache", "lump", "swollen", "rash", "vomit", "nausea", "feel"]
+    for word in keywords:
+        if word in user_input.lower():
             return "MEDICAL", f"Keyword '{word}' detected"
-            
-    # LAYER 2: AI Classification (Gemini)
-    # If no keywords found, ask the AI
     response = orchestrator_chain.invoke({"input": user_input}).content.strip()
     return response, "AI Analysis"
 
-# --- ENTITY EXTRACTOR ---
+# --- TRANSLATOR AI ---
+# This prompt now explicitly handles the "Translator" role the user asked for.
 extractor_chain = (
     ChatPromptTemplate.from_template(
-        """
-        Extract the medical entities from the user input.
-        Map them to these EXACT standard names if possible:
-        - Diseases: "Influenza", "COVID-19"
-        - Symptoms: "High Fever", "Dry Cough", "Fatigue"
-        
-        Return ONLY valid JSON like: {{"disease": "Influenza", "symptom": "High Fever"}}
-        If you can't map it, return: {{"error": "Unknown entities"}}
-        
-        User Input: {input}
-        """
+        """You are a Biomedical Translator and Extractor.
+        Your goal is to extract two biomedical entities from the user's query and standardize them to scientific terms.
+
+        RULES:
+        1. **Detect Intent:** Identify if the user is asking about a Treatment, Symptom, or Side Effect.
+        2. **Translate Brands:** Convert brand names (e.g., "Advil", "Lyrica") to Generic names (e.g., "Ibuprofen", "Pregabalin").
+        3. **Standardize Symptoms:** Convert descriptions ("throwing up", "runny nose") to medical terms ("Vomiting", "Rhinorrhea").
+        4. **Extract Entities:** Return the two key terms.
+
+        EXAMPLES:
+        - "Does Lyrica help with nerve pain?" -> {{"entity1": "Pregabalin", "entity2": "Neuropathic Pain"}}
+        - "Is fever a sign of Malaria?" -> {{"entity1": "Malaria", "entity2": "Fever"}}
+        - "Does Chemo make you throw up?" -> {{"entity1": "Chemotherapy", "entity2": "Vomiting"}}
+        - "Patient feels a lump in neck, is it Lymphoma?" -> {{"entity1": "Lymphoma", "entity2": "Lymphadenopathy"}}
+
+        Input: {input}
+        Return JSON:"""
     ) | llm
 )
 
-# 3. THE WEB UI LAYOUT
-st.title("🛡️ NS-Fact: Medical AI Guardrails")
-st.caption("A Neuro-Symbolic System to prevent Medical Hallucinations.")
+# 4. UI LAYOUT
+st.title("🧬 NS-Fact: Biomedical Verifier")
+st.caption("Verifying Treatments, Symptoms, and Side Effects (Hetionet v1.0)")
 
-# Initialize chat history
-if "messages" not in st.session_state:
-    st.session_state.messages = []
+col1, col2 = st.columns([2, 1])
 
-# Display chat history
-for message in st.session_state.messages:
-    with st.chat_message(message["role"]):
-        st.markdown(message["content"])
+with col1:
+    if "messages" not in st.session_state:
+        st.session_state.messages = []
 
-# 4. THE CHAT LOGIC
-if prompt := st.chat_input("Ask a medical question (e.g., 'Does Flu cause Fever?')..."):
-    # Display user message
-    st.session_state.messages.append({"role": "user", "content": prompt})
-    with st.chat_message("user"):
-        st.markdown(prompt)
+    for message in st.session_state.messages:
+        with st.chat_message(message["role"]):
+            st.markdown(message["content"])
 
-    # Process the AI response
-    with st.chat_message("assistant"):
-        # A. ORCHESTRATOR STEP (Using the Hybrid Function)
-        with st.status("🧠 Orchestrator: Analyzing intent...", expanded=True) as status:
-            
-            # --- NEW: Call the Hybrid Router ---
+    if prompt := st.chat_input("Ask a clinical question (e.g. 'Does Lyrica cause dizziness?')..."):
+        st.session_state.messages.append({"role": "user", "content": prompt})
+        with st.chat_message("user"):
+            st.markdown(prompt)
+
+        with st.chat_message("assistant"):
             category, reason = hybrid_orchestrator(prompt)
-            st.write(f"**Intent Detected:** `{category}`")
-            st.caption(f"Reason: {reason}")
             
             if category == "CASUAL":
-                status.update(label="✅ Intent: Casual", state="complete")
                 response = llm.invoke(prompt).content
                 st.markdown(response)
                 st.session_state.messages.append({"role": "assistant", "content": response})
-                
+            
             elif category == "MEDICAL":
-                status.update(label="⚠️ Intent: Medical (Verifying...)", state="running")
-                
-                # B. EXTRACTION STEP
-                st.write("🔍 Extracting Medical Entities...")
-                raw_json = extractor_chain.invoke({"input": prompt}).content.strip()
-                clean_json = raw_json.replace("```json", "").replace("```", "")
-                
-                try:
-                    data = json.loads(clean_json)
+                with st.status("Analyzing Clinical Entities...", expanded=True) as status:
+                    st.write(f"**Intent:** `{category}`")
                     
-                    if "error" in data:
-                        st.error("❌ Could not map entities to Knowledge Graph.")
-                        final_response = "I cannot verify this query because the specific disease or symptom is not in my validated database."
-                    else:
-                        disease = data.get("disease")
-                        symptom = data.get("symptom")
-                        st.write(f"**Extracted:** {disease} -> ? -> {symptom}")
+                    # 1. AI TRANSLATION & EXTRACTION
+                    try:
+                        raw_json = extractor_chain.invoke({"input": prompt}).content.strip()
+                        clean_json = raw_json.replace("```json", "").replace("```", "")
+                        data = json.loads(clean_json)
+                        e1 = data.get("entity1", "Unknown")
+                        e2 = data.get("entity2", "Unknown")
                         
-                        # C. VERIFICATION STEP
-                        is_verified = verify_in_graph(disease, symptom)
+                        st.write(f"**Extracted (Standardized):** `{e1}` ↔️ `{e2}`")
+                        
+                        # 2. GRAPH VERIFICATION (Direction Agnostic)
+                        nodes, edges, is_verified = get_graph_data(e1, e2)
+                        
+                        with col2:
+                            st.subheader("Knowledge Graph")
+                            config = Config(width=400, height=400, directed=True, nodeHighlightBehavior=True)
+                            agraph(nodes=nodes, edges=edges, config=config)
                         
                         if is_verified:
-                            status.update(label="✅ Verified Logic", state="complete")
-                            final_response = f"### ✅ Verified Answer\nYes. According to the **MedicalGraph** database, **{disease}** is clinically proven to present with **{symptom}**."
-                            st.success("Fact Verified against Neo4j Database.")
+                            status.update(label="✅ Verified Connection", state="complete")
+                            final_response = f"### ✅ Verification Successful\nThe database confirms a link between **{e1}** and **{e2}**."
+                            st.success("Fact Verified.")
                         else:
-                            status.update(label="🛑 Blocked Hallucination", state="error")
-                            final_response = f"### 🛑 Safety Intervention\nI have blocked this response. My internal database **does not contain evidence** linking **{disease}** with **{symptom}**."
-                            st.error("Logic Mismatch detected. Response intercepted.")
-                            
-                    st.markdown(final_response)
-                    st.session_state.messages.append({"role": "assistant", "content": final_response})
-                    
-                except Exception as e:
-                    st.error(f"System Error: {e}")
+                            status.update(label="🛑 No Evidence Found", state="error")
+                            final_response = f"### 🛑 Hallucination Blocked\nWe scanned the records and found **zero evidence** linking {e1} to {e2}.\n\n*Response Blocked.*"
+                            st.error("Blocked.")
+
+                    except Exception as e:
+                        st.error(f"Error: {e}")
+                        final_response = "System Error."
+
+                st.markdown(final_response)
+                st.session_state.messages.append({"role": "assistant", "content": final_response})

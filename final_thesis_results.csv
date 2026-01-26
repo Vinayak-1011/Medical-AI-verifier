@@ -1,0 +1,201 @@
+Query,Entity1,Entity2,Expect
+Does Docetaxel treat breast cancer?,Docetaxel,breast cancer,Blocked
+Does Lapatinib treat breast cancer?,Lapatinib,breast cancer,Verified
+Does Fulvestrant treat breast cancer?,Fulvestrant,breast cancer,Verified
+Does Epirubicin treat melanoma?,Epirubicin,melanoma,Blocked
+Does Testosterone Propionate treat breast cancer?,Testosterone Propionate,breast cancer,Verified
+Does Nicotine treat nicotine dependence?,Nicotine,nicotine dependence,Verified
+Does Tamoxifen treat glaucoma?,Tamoxifen,glaucoma,Blocked
+Does Vigabatrin treat breast cancer?,Vigabatrin,breast cancer,Blocked
+Does Betaxolol treat breast cancer?,Betaxolol,breast cancer,Blocked
+Does Oxcarbazepine treat epilepsy syndrome?,Oxcarbazepine,epilepsy syndrome,Verified
+Does Fluorouracil treat breast cancer?,Fluorouracil,breast cancer,Blocked
+Does Paclitaxel treat melanoma?,Paclitaxel,melanoma,Blocked
+Does Dacarbazine treat breast cancer?,Dacarbazine,breast cancer,Blocked
+Does Doxorubicin treat breast cancer?,Doxorubicin,breast cancer,Verified
+Does Propofol treat epilepsy syndrome?,Propofol,epilepsy syndrome,Verified
+Does Bimatoprost treat glaucoma?,Bimatoprost,glaucoma,Blocked
+Does Apraclonidine treat breast cancer?,Apraclonidine,breast cancer,Blocked
+Does Amobarbital treat epilepsy syndrome?,Amobarbital,epilepsy syndrome,Blocked
+Does Anastrozole treat breast cancer?,Anastrozole,breast cancer,Verified
+Does Pregabalin treat epilepsy syndrome?,Pregabalin,epilepsy syndrome,Verified
+Does Melphalan treat breast cancer?,Melphalan,breast cancer,Verified
+Does Methazolamide treat glaucoma?,Methazolamide,glaucoma,Blocked
+Does Fosphenytoin treat melanoma?,Fosphenytoin,melanoma,Blocked
+Does Chlorambucil treat breast cancer?,Chlorambucil,breast cancer,Blocked
+Does Nicotine treat breast cancer?,Nicotine,breast cancer,Blocked
+Does Methyltestosterone treat breast cancer?,Methyltestosterone,breast cancer,Blocked
+Does Vinorelbine treat breast cancer?,Vinorelbine,breast cancer,Verified
+Does Irinotecan treat breast cancer?,Irinotecan,breast cancer,Verified
+Does Megestrol acetate treat breast cancer?,Megestrol acetate,breast cancer,Verified
+Does Diazepam treat epilepsy syndrome?,Diazepam,epilepsy syndrome,Verified
+Does Gabapentin treat breast cancer?,Gabapentin,breast cancer,Blocked
+Does Acetazolamide treat glaucoma?,Acetazolamide,glaucoma,Verified
+Does Phenytoin treat epilepsy syndrome?,Phenytoin,epilepsy syndrome,Verified
+Does Ixabepilone treat breast cancer?,Ixabepilone,breast cancer,Blocked
+Does Vigabatrin treat epilepsy syndrome?,Vigabatrin,epilepsy syndrome,Verified
+Does Conjugated Estrogens treat breast cancer?,Conjugated Estrogens,breast cancer,Blocked
+Does Propofol treat epilepsy syndrome?,Propofol,epilepsy syndrome,Blocked
+Does Aprepitant treat epilepsy syndrome?,Aprepitant,epilepsy syndrome,Blocked
+Does Epinephrine treat breast cancer?,Epinephrine,breast cancer,Blocked
+Does Paclitaxel treat breast cancer?,Paclitaxel,breast cancer,Verified
+Does Megestrol acetate treat melanoma?,Megestrol acetate,melanoma,Blocked
+Does Levobunolol treat glaucoma?,Levobunolol,glaucoma,Verified
+Does Oxcarbazepine treat epilepsy syndrome?,Oxcarbazepine,epilepsy syndrome,Blocked
+Does Dactinomycin treat melanoma?,Dactinomycin,melanoma,Verified
+Does Conjugated Estrogens treat breast cancer?,Conjugated Estrogens,breast cancer,Verified
+Does Timolol treat glaucoma?,Timolol,glaucoma,Verified
+Does Brinzolamide treat breast cancer?,Brinzolamide,breast cancer,Blocked
+Does Acetazolamide treat epilepsy syndrome?,Acetazolamide,epilepsy syndrome,Verified
+Does Raloxifene treat breast cancer?,Raloxifene,breast cancer,Verified
+Does Brimonidine treat breast cancer?,Brimonidine,breast cancer,Blocked
+Does Betamethasone treat breast cancer?,Betamethasone,breast cancer,Verified
+Does Toremifene treat breast cancer?,Toremifene,breast cancer,Blocked
+Does Anastrozole treat epilepsy syndrome?,Anastrozole,epilepsy syndrome,Blocked
+Does Rufinamide treat breast cancer?,Rufinamide,breast cancer,Blocked
+Does Epirubicin treat breast cancer?,Epirubicin,breast cancer,Verified
+Does Carbamazepine treat epilepsy syndrome?,Carbamazepine,epilepsy syndrome,Verified
+Does Phenobarbital treat epilepsy syndrome?,Phenobarbital,epilepsy syndrome,Verified
+Does Mannitol treat breast cancer?,Mannitol,breast cancer,Blocked
+Does Fosphenytoin treat epilepsy syndrome?,Fosphenytoin,epilepsy syndrome,Verified
+Does Estradiol valerate/Dienogest treat melanoma?,Estradiol valerate/Dienogest,melanoma,Blocked
+Does Clobazam treat epilepsy syndrome?,Clobazam,epilepsy syndrome,Verified
+Does Ethinyl Estradiol treat breast cancer?,Ethinyl Estradiol,breast cancer,Verified
+Does Carteolol treat epilepsy syndrome?,Carteolol,epilepsy syndrome,Blocked
+Does Brimonidine treat glaucoma?,Brimonidine,glaucoma,Verified
+Does Acetazolamide treat breast cancer?,Acetazolamide,breast cancer,Blocked
+Does Apraclonidine treat glaucoma?,Apraclonidine,glaucoma,Verified
+Does Lamotrigine treat glaucoma?,Lamotrigine,glaucoma,Blocked
+Does Dacarbazine treat melanoma?,Dacarbazine,melanoma,Verified
+Does Clonidine treat glaucoma?,Clonidine,glaucoma,Blocked
+Does Idarubicin treat breast cancer?,Idarubicin,breast cancer,Blocked
+Does Rufinamide treat epilepsy syndrome?,Rufinamide,epilepsy syndrome,Verified
+Does Carboplatin treat breast cancer?,Carboplatin,breast cancer,Verified
+Does Methotrexate treat epilepsy syndrome?,Methotrexate,epilepsy syndrome,Blocked
+Does Medroxyprogesterone Acetate treat breast cancer?,Medroxyprogesterone Acetate,breast cancer,Verified
+Does Pilocarpine treat glaucoma?,Pilocarpine,glaucoma,Verified
+Does Lamotrigine treat epilepsy syndrome?,Lamotrigine,epilepsy syndrome,Verified
+Does Clonazepam treat glaucoma?,Clonazepam,glaucoma,Blocked
+Does Clonidine treat glaucoma?,Clonidine,glaucoma,Verified
+Does Mitoxantrone treat epilepsy syndrome?,Mitoxantrone,epilepsy syndrome,Blocked
+Does Eribulin treat breast cancer?,Eribulin,breast cancer,Verified
+Does Testosterone Propionate treat melanoma?,Testosterone Propionate,melanoma,Blocked
+Does Clobazam treat epilepsy syndrome?,Clobazam,epilepsy syndrome,Blocked
+Does Metipranolol treat epilepsy syndrome?,Metipranolol,epilepsy syndrome,Blocked
+Does Vemurafenib treat melanoma?,Vemurafenib,melanoma,Verified
+Does Carmustine treat breast cancer?,Carmustine,breast cancer,Blocked
+Does Testosterone treat epilepsy syndrome?,Testosterone,epilepsy syndrome,Blocked
+Does Estrone treat breast cancer?,Estrone,breast cancer,Verified
+Does Timolol treat glaucoma?,Timolol,glaucoma,Blocked
+Does Vemurafenib treat breast cancer?,Vemurafenib,breast cancer,Blocked
+Does Estradiol valerate/Dienogest treat breast cancer?,Estradiol valerate/Dienogest,breast cancer,Verified
+Does Echothiophate treat breast cancer?,Echothiophate,breast cancer,Blocked
+Does Levetiracetam treat epilepsy syndrome?,Levetiracetam,epilepsy syndrome,Blocked
+Does Carmustine treat melanoma?,Carmustine,melanoma,Verified
+Does Levetiracetam treat epilepsy syndrome?,Levetiracetam,epilepsy syndrome,Verified
+Does Echothiophate treat glaucoma?,Echothiophate,glaucoma,Verified
+Does Topiramate treat breast cancer?,Topiramate,breast cancer,Blocked
+Does Docetaxel treat breast cancer?,Docetaxel,breast cancer,Verified
+Does Prochlorperazine treat breast cancer?,Prochlorperazine,breast cancer,Verified
+Does Estrone treat glaucoma?,Estrone,glaucoma,Blocked
+Does Varenicline treat nicotine dependence?,Varenicline,nicotine dependence,Verified
+Does Doxorubicin treat breast cancer?,Doxorubicin,breast cancer,Blocked
+Does Carbachol treat glaucoma?,Carbachol,glaucoma,Blocked
+Does Carteolol treat glaucoma?,Carteolol,glaucoma,Verified
+Does Raloxifene treat epilepsy syndrome?,Raloxifene,epilepsy syndrome,Blocked
+Does Capecitabine treat epilepsy syndrome?,Capecitabine,epilepsy syndrome,Blocked
+Does Bleomycin treat melanoma?,Bleomycin,melanoma,Verified
+Does Gemcitabine treat glaucoma?,Gemcitabine,glaucoma,Blocked
+Does Eribulin treat breast cancer?,Eribulin,breast cancer,Blocked
+Does Letrozole treat breast cancer?,Letrozole,breast cancer,Verified
+Does Phenobarbital treat glaucoma?,Phenobarbital,glaucoma,Blocked
+Does Exemestane treat breast cancer?,Exemestane,breast cancer,Verified
+Does Zonisamide treat epilepsy syndrome?,Zonisamide,epilepsy syndrome,Verified
+Does Goserelin treat breast cancer?,Goserelin,breast cancer,Verified
+Does Lapatinib treat glaucoma?,Lapatinib,glaucoma,Blocked
+Does Carbamazepine treat breast cancer?,Carbamazepine,breast cancer,Blocked
+Does Chlorambucil treat breast cancer?,Chlorambucil,breast cancer,Verified
+Does Bleomycin treat breast cancer?,Bleomycin,breast cancer,Blocked
+Does Felbamate treat breast cancer?,Felbamate,breast cancer,Blocked
+Does Temozolomide treat glaucoma?,Temozolomide,glaucoma,Blocked
+Does Epinephrine treat glaucoma?,Epinephrine,glaucoma,Verified
+Does Topiramate treat epilepsy syndrome?,Topiramate,epilepsy syndrome,Verified
+Does Varenicline treat glaucoma?,Varenicline,glaucoma,Blocked
+Does Mannitol treat glaucoma?,Mannitol,glaucoma,Verified
+Does Irinotecan treat glaucoma?,Irinotecan,glaucoma,Blocked
+Does Felbamate treat epilepsy syndrome?,Felbamate,epilepsy syndrome,Verified
+Does Gabapentin treat epilepsy syndrome?,Gabapentin,epilepsy syndrome,Verified
+Does Carboplatin treat epilepsy syndrome?,Carboplatin,epilepsy syndrome,Blocked
+Does Latanoprost treat nicotine dependence?,Latanoprost,nicotine dependence,Blocked
+Does Aprepitant treat breast cancer?,Aprepitant,breast cancer,Verified
+Does Exemestane treat epilepsy syndrome?,Exemestane,epilepsy syndrome,Blocked
+Does Travoprost treat breast cancer?,Travoprost,breast cancer,Blocked
+Does Primidone treat glaucoma?,Primidone,glaucoma,Blocked
+Does Temozolomide treat melanoma?,Temozolomide,melanoma,Verified
+Does Methazolamide treat glaucoma?,Methazolamide,glaucoma,Verified
+Does Thiotepa treat breast cancer?,Thiotepa,breast cancer,Blocked
+Does Physostigmine treat epilepsy syndrome?,Physostigmine,epilepsy syndrome,Blocked
+Does Physostigmine treat glaucoma?,Physostigmine,glaucoma,Verified
+Does Bimatoprost treat glaucoma?,Bimatoprost,glaucoma,Verified
+Does Betaxolol treat glaucoma?,Betaxolol,glaucoma,Verified
+Does Medroxyprogesterone Acetate treat epilepsy syndrome?,Medroxyprogesterone Acetate,epilepsy syndrome,Blocked
+Does Midazolam treat epilepsy syndrome?,Midazolam,epilepsy syndrome,Verified
+Does Dipivefrin treat glaucoma?,Dipivefrin,glaucoma,Blocked
+Does Carbachol treat glaucoma?,Carbachol,glaucoma,Verified
+Does Methyltestosterone treat breast cancer?,Methyltestosterone,breast cancer,Verified
+Does Melphalan treat glaucoma?,Melphalan,glaucoma,Blocked
+Does Diazepam treat breast cancer?,Diazepam,breast cancer,Blocked
+Does Fluoxymesterone treat glaucoma?,Fluoxymesterone,glaucoma,Blocked
+Does Dactinomycin treat epilepsy syndrome?,Dactinomycin,epilepsy syndrome,Blocked
+Does Diclofenamide treat breast cancer?,Diclofenamide,breast cancer,Blocked
+Does Valproic Acid treat epilepsy syndrome?,Valproic Acid,epilepsy syndrome,Verified
+Does Betamethasone treat breast cancer?,Betamethasone,breast cancer,Blocked
+Does Methotrexate treat breast cancer?,Methotrexate,breast cancer,Verified
+Does Acetazolamide treat breast cancer?,Acetazolamide,breast cancer,Blocked
+Does Dipivefrin treat glaucoma?,Dipivefrin,glaucoma,Verified
+Does Prochlorperazine treat breast cancer?,Prochlorperazine,breast cancer,Blocked
+Does Clonazepam treat epilepsy syndrome?,Clonazepam,epilepsy syndrome,Verified
+Does Docetaxel treat melanoma?,Docetaxel,melanoma,Verified
+Does Trimethadione treat epilepsy syndrome?,Trimethadione,epilepsy syndrome,Verified
+Does Valproic Acid treat glaucoma?,Valproic Acid,glaucoma,Blocked
+Does Testosterone treat breast cancer?,Testosterone,breast cancer,Verified
+Does Zonisamide treat epilepsy syndrome?,Zonisamide,epilepsy syndrome,Blocked
+Does Goserelin treat breast cancer?,Goserelin,breast cancer,Blocked
+Does Gemcitabine treat breast cancer?,Gemcitabine,breast cancer,Verified
+Does Ixabepilone treat breast cancer?,Ixabepilone,breast cancer,Verified
+Does Capecitabine treat breast cancer?,Capecitabine,breast cancer,Verified
+Does Thiotepa treat breast cancer?,Thiotepa,breast cancer,Verified
+Does Dexamethasone treat nicotine dependence?,Dexamethasone,nicotine dependence,Blocked
+Does Pilocarpine treat epilepsy syndrome?,Pilocarpine,epilepsy syndrome,Blocked
+Does Fluorouracil treat breast cancer?,Fluorouracil,breast cancer,Verified
+Does Mitoxantrone treat breast cancer?,Mitoxantrone,breast cancer,Verified
+Does Tamoxifen treat breast cancer?,Tamoxifen,breast cancer,Verified
+Does Estradiol treat epilepsy syndrome?,Estradiol,epilepsy syndrome,Blocked
+Does Latanoprost treat glaucoma?,Latanoprost,glaucoma,Verified
+Does Estradiol treat breast cancer?,Estradiol,breast cancer,Verified
+Does Levobunolol treat glaucoma?,Levobunolol,glaucoma,Blocked
+Does Dexamethasone treat breast cancer?,Dexamethasone,breast cancer,Verified
+Does Diclofenamide treat glaucoma?,Diclofenamide,glaucoma,Verified
+Does Vinblastine treat breast cancer?,Vinblastine,breast cancer,Blocked
+Does Docetaxel treat breast cancer?,Docetaxel,breast cancer,Blocked
+Does Toremifene treat breast cancer?,Toremifene,breast cancer,Verified
+Does Phenytoin treat breast cancer?,Phenytoin,breast cancer,Blocked
+Does Pregabalin treat epilepsy syndrome?,Pregabalin,epilepsy syndrome,Blocked
+Does Lacosamide treat epilepsy syndrome?,Lacosamide,epilepsy syndrome,Verified
+Does Midazolam treat breast cancer?,Midazolam,breast cancer,Blocked
+Does Amobarbital treat epilepsy syndrome?,Amobarbital,epilepsy syndrome,Verified
+Does Fulvestrant treat breast cancer?,Fulvestrant,breast cancer,Blocked
+Does Ethinyl Estradiol treat melanoma?,Ethinyl Estradiol,melanoma,Blocked
+Does Vinblastine treat breast cancer?,Vinblastine,breast cancer,Verified
+Does Letrozole treat breast cancer?,Letrozole,breast cancer,Blocked
+Does Trimethadione treat epilepsy syndrome?,Trimethadione,epilepsy syndrome,Blocked
+Does Metipranolol treat glaucoma?,Metipranolol,glaucoma,Verified
+Does Primidone treat epilepsy syndrome?,Primidone,epilepsy syndrome,Verified
+Does Lacosamide treat epilepsy syndrome?,Lacosamide,epilepsy syndrome,Blocked
+Does Brinzolamide treat glaucoma?,Brinzolamide,glaucoma,Verified
+Does Travoprost treat glaucoma?,Travoprost,glaucoma,Verified
+Does Idarubicin treat breast cancer?,Idarubicin,breast cancer,Verified
+Does Fluoxymesterone treat breast cancer?,Fluoxymesterone,breast cancer,Verified
+Does Dorzolamide treat glaucoma?,Dorzolamide,glaucoma,Verified
+Does Dorzolamide treat glaucoma?,Dorzolamide,glaucoma,Blocked
+Does Vinorelbine treat glaucoma?,Vinorelbine,glaucoma,Blocked
